@@ -4,25 +4,19 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Workout {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
-
+    private Integer id;
     private String name;
     private String date;
-
-    public Workout() {}
-
-    public Workout(String name, String date) {
-        this.name = name;
-        this.date = date;
-    }
-
-    public long getId() { return id; }
-    public String getName() { return name; }
-    public String getDate() { return date; }
 }
